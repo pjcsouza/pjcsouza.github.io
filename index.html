@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Acadêmico</title>
+    
+    <style>
+        /* ================= Variáveis e Reset ================= */
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f3f4f6;
+            --surface-color: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* ================= Cabeçalho e Abas Principais ================= */
+        header {
+            background-color: var(--surface-color);
+            padding: 3rem 1rem 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        header h1 { margin: 0 0 0.5rem 0; font-size: 2.2rem; }
+        header p { color: var(--text-muted); margin: 0 0 2rem 0; }
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            margin-bottom: -1px; 
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover { color: var(--primary-color); }
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* ================= Layout Principal ================= */
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            min-height: 50vh;
+        }
+
+        .tab-content { display: none; animation: slideUp 0.4s ease forwards; }
+        .tab-content.active { display: block; }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* ================= Aba: Pesquisa (Cards) ================= */
+        .card {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .card h3 { margin-top: 0; margin-bottom: 0.5rem; }
+        .card a { color: var(--primary-color); text-decoration: none; }
+        .card a:hover { text-decoration: underline; }
+        .card p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+        /* ================= Aba: IFPE (Períodos e Disciplinas) ================= */
+        .period-block {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .period-block h3 { margin-top: 0; color: var(--primary-color); }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .subject-btn {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .subject-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* ================= Tela da Disciplina (Sub-tela) ================= */
+        .subject-view { display: none; animation: slideUp 0.3s ease forwards; }
+        .subject-view.active { display: block; }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .back-btn:hover { color: var(--primary-color); }
+
+        /* Navegação interna da Disciplina (Slides, Atividades, Notas) */
+        .sub-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .sub-tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .sub-tab-btn:hover { color: var(--text-main); }
+        .sub-tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+
+        /* Lista de links da disciplina */
+        .resource-list { list-style: none; padding: 0; margin: 0; }
+        .resource-list li { margin-bottom: 0.8rem; }
+        .resource-list a {
+            display: block;
+            background: var(--surface-color);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .resource-list a:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        /* ================= Animações e Responsividade ================= */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav { gap: 0; }
+            .tab-btn { width: 50%; padding: 1rem 0; }
+            .sub-nav { flex-direction: column; border: none; gap: 0; }
+            .sub-tab-btn { width: 100%; text-align: left; border-bottom: 1px solid var(--border-color); padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Prof. Pedro Souza</h1>
+        <p>Doutorando em Ciência da Computação - CIn/UFPE</p>
+        <p>Professor EBTT - IFPE - Campus Belo Jardim</p>
+        <nav class="main-nav">
+            <button class="tab-btn active" onclick="openMainTab('pesquisa', this)">Pesquisa</button>
+            <button class="tab-btn" onclick="openMainTab('ifpe', this)">IFPE</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="pesquisa" class="tab-content active">
+            <h2>Pesquisa em Andamento</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">
+                Trabalhos recentes envolvendo Análise de Dados Simbólicos (SDA) e desenvolvimento de métodos de clusterização fuzzy para dados poligonais e intervalares.
+            </p>
+
+            <article class="card">
+                <h3><a href="#" target="_blank">Implementação do Fast-IFCM</a></h3>
+                <p>Estudo focado na otimização e melhoria de desempenho em matrizes de distância para grandes volumes de dados.</p>
+            </article>
+            
+            <article class="card">
+                <h3><a href="#" target="_blank">Abordagens com MBSOM-MMdd</a></h3>
+                <p>Análise de estruturas topológicas e clusterização de dados complexos utilizando mapas auto-organizáveis.</p>
+            </article>
+        </section>
+
+        <section id="ifpe" class="tab-content">
+            
+            <div id="visao-periodos">
+                <h2>Materiais Didáticos</h2>
+                
+                <div class="period-block">
+                    <h3>Período 2026.2</h3>
+                    <div class="subject-grid">
+                        <button class="subject-btn" onclick="openSubject('disciplina-1')">Desenvolvimento Web</button>
+                        <button class="subject-btn" onclick="openSubject('disciplina-2')">Lógica de Programação</button>
+                        <button class="subject-btn" onclick="openSubject('disciplina-3')">Banco de Dados</button>
+                    </div>
+                </div>
+                
+                </div>
+
+            <div id="disciplina-1" class="subject-view">
+                <button class="back-btn" onclick="closeSubject()">← Voltar para Períodos</button>
+                <h2>Desenvolvimento Web</h2>
+                
+                <nav class="sub-nav">
+                    <button class="sub-tab-btn active" onclick="openSubTab('d1-slides', this, 'disciplina-1')">Slides</button>
+                    <button class="sub-tab-btn" onclick="openSubTab('d1-atividades', this, 'disciplina-1')">Atividades</button>
+                    <button class="sub-tab-btn" onclick="openSubTab('d1-notas', this, 'disciplina-1')">Notas</button>
+                </nav>
+
+                <div id="d1-slides" class="sub-content" style="display: block;">
+                    <ul class="resource-list">
+                        <li><a href="#">Aula 01 - Introdução ao HTML e CSS</a></li>
+                        <li><a href="#">Aula 02 - JavaScript Básico</a></li>
+                    </ul>
+                </div>
+
+                <div id="d1-atividades" class="sub-content" style="display: none;">
+                    <ul class="resource-list">
+                        <li><a href="#">Lista de Exercícios 1</a></li>
+                        <li><a href="#">Projeto: Criação de Portfólio</a></li>
+                    </ul>
+                </div>
+
+                <div id="d1-notas" class="sub-content" style="display: none;">
+                    <ul class="resource-list">
+                        <li><a href="#">Planilha de Notas - 1ª Unidade</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            </section>
+    </main>
+
+    <script>
+        // Lógica para as abas principais (Pesquisa / IFPE)
+        function openMainTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            if(btnElement) btnElement.classList.add('active');
+
+            // Se for a aba IFPE, garante que a tela inicial de períodos apareça
+            if(tabId === 'ifpe') {
+                closeSubject();
+            }
+        }
+
+        // Lógica para abrir uma disciplina específica
+        function openSubject(subjectId) {
+            document.getElementById('visao-periodos').style.display = 'none';
+            
+            // Esconde todas as views de disciplinas (caso haja várias)
+            document.querySelectorAll('.subject-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Mostra a disciplina clicada
+            const targetSubject = document.getElementById(subjectId);
+            if(targetSubject) {
+                targetSubject.classList.add('active');
+                
+                // Força o reset para a aba "Slides" ao abrir a disciplina
+                const firstSubBtn = targetSubject.querySelector('.sub-tab-btn');
+                const firstSubId = targetSubject.querySelector('.sub-content').id;
+                if(firstSubBtn && firstSubId) {
+                    openSubTab(firstSubId, firstSubBtn, subjectId);
+                }
+            }
+        }
+
+        // Lógica para voltar à lista de períodos
+        function closeSubject() {
+            document.querySelectorAll('.subject-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById('visao-periodos').style.display = 'block';
+        }
+
+        // Lógica para as abas internas das disciplinas (Slides / Atividades / Notas)
+        function openSubTab(subTabId, btnElement, subjectId) {
+            const subjectContainer = document.getElementById(subjectId);
+            
+            // Esconde os conteúdos e remove active dos botões SOMENTE desta disciplina
+            subjectContainer.querySelectorAll('.sub-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            subjectContainer.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostra o conteúdo escolhido e ativa o botão
+            document.getElementById(subTabId).style.display = 'block';
+            if(btnElement) btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
